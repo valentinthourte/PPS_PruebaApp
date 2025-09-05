@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <ion-item>
+      <ion-label position="floating">Correo</ion-label>
+      <ion-input formControlName="email" type="email"></ion-input>
+    </ion-item>
+    @if(loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+      <div class="text-danger">
+        Correo inválido
+      </div>
+    }
+
+    <ion-item>
+      <ion-label position="floating">Clave</ion-label>
+      <ion-input formControlName="password" type="password"></ion-input>
+    </ion-item>
+    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+      <div class="text-danger">
+        La contraseña es obligatoria
+      </div>
+    }
+
+    <ion-button expand="block" type="submit">Ingresar</ion-button>
+
+    <ion-button expand="block" color="secondary" type="button" (click)="goToRegister()">
+      Crear cuenta
+    </ion-button>
+
+    <div class="autocomplete-label ion-text-center">
+      Autocompletar
+    </div>
+
+    <div class="social-buttons">
+      @for (user of users; track user.email) {
+        <ion-button fill="clear" (click)="autocomplete(user)">
+          <img [src]="user.src" [alt]="user.alt" />
+        </ion-button>
+      }
+    </div>
+  </form>
+</ion-content>
