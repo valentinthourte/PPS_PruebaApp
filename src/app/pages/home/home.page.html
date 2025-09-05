@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Inicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>¡Bienvenido!</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p>Has iniciado sesión como:</p>
+      <h2>{{ userEmail }}</h2>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button expand="block" color="medium" (click)="logout()">
+    Cerrar sesión
+  </ion-button>
+</ion-content>
